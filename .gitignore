@@ -1,11 +1,16 @@
 .venv/
 __pycache__/
 *.py[cod]
+*.pyc
+*.pyo
+.pytest_cache/
 .DS_Store
 Thumbs.db
 .env*
 *.log
 models/
+models/*.pt
+models/*.onnx
 *.task
 calibration/*
 !calibration/hyjun_follower.json
@@ -16,3 +21,6 @@ calibration/*
 *.mp4
 *.mov
 *.avi
+logs/
+*.csv
+uv.lock

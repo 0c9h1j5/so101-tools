@@ -1,0 +1,151 @@
+<mujoco model="so101_pen_scene">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" impratio="10"/>
+
+  <visual>
+    <global offwidth="640" offheight="480" fovy="45"/>
+    <quality shadowsize="2048"/>
+    <headlight ambient="0.42 0.42 0.42" diffuse="0.35 0.35 0.35" specular="0.05 0.05 0.05"/>
+    <rgba haze="0.90 0.92 0.94 1"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.92 0.94 0.96" rgb2="0.78 0.82 0.87" width="256" height="256"/>
+    <texture name="desk_grid" type="2d" builtin="checker" mark="edge" rgb1="0.91 0.92 0.93" rgb2="0.89 0.90 0.91" markrgb="0.78 0.80 0.82" width="512" height="512"/>
+    <material name="desk" texture="desk_grid" texrepeat="8 8" texuniform="true" reflectance="0" specular="0" shininess="0"/>
+    <material name="so_pink" rgba="0.93 0.63 0.72 1" specular="0.15" shininess="0.2"/>
+    <material name="so_blue" rgba="0.44 0.65 0.87 1" specular="0.2" shininess="0.25"/>
+    <material name="so_beige" rgba="0.88 0.85 0.66 1" specular="0.15" shininess="0.2"/>
+    <material name="so_yellow" rgba="0.94 0.84 0.25 1" specular="0.15" shininess="0.2"/>
+    <material name="so_servo" rgba="0.12 0.13 0.15 1" specular="0.25" shininess="0.3"/>
+    <material name="pad_dark" rgba="0.18 0.19 0.21 1" specular="0.05" shininess="0.05"/>
+    <material name="pen_barrel_mat" rgba="0.70 0.73 0.77 0.92" specular="0.45" shininess="0.5"/>
+    <material name="pen_grip_mat" rgba="0.12 0.13 0.15 1" specular="0.08" shininess="0.1"/>
+    <material name="pen_silver_mat" rgba="0.83 0.85 0.88 1" specular="0.8" shininess="0.8"/>
+    <material name="pen_red_mat" rgba="0.82 0.16 0.18 1" specular="0.3" shininess="0.4"/>
+    <material name="pen_blue_mat" rgba="0.14 0.24 0.78 1" specular="0.3" shininess="0.4"/>
+    <material name="marker_shoulder_mat" rgba="0.08 0.95 0.14 1" specular="0.05" shininess="0.05"/>
+    <material name="marker_elbow_mat" rgba="0.04 0.90 0.96 1" specular="0.05" shininess="0.05"/>
+    <material name="marker_wrist_mat" rgba="0.96 0.08 0.86 1" specular="0.05" shininess="0.05"/>
+    <material name="marker_roll_mat" rgba="0.98 0.32 0.02 1" specular="0.05" shininess="0.05"/>
+    <material name="marker_fixed_jaw_mat" rgba="0.56 0.10 0.96 1" specular="0.05" shininess="0.05"/>
+    <material name="marker_moving_jaw_mat" rgba="0.98 0.92 0.06 1" specular="0.05" shininess="0.05"/>
+  </asset>
+
+  <default>
+    <joint damping="0.08" armature="0.005"/>
+    <default class="arm_col">
+      <geom contype="2" conaffinity="5" friction="0.8 0.005 0.0001"/>
+    </default>
+    <default class="arm_vis">
+      <geom contype="0" conaffinity="0" group="1"/>
+    </default>
+    <default class="jaw_pad">
+      <geom type="box" contype="2" conaffinity="5" condim="4" friction="1.6 0.02 0.005" solref="0.008 1" solimp="0.95 0.99 0.001" material="pad_dark"/>
+    </default>
+    <default class="pen_col">
+      <geom contype="4" conaffinity="3" condim="4" friction="1.4 0.02 0.005" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light name="key" pos="0.2 -0.5 1.3" dir="-0.1 0.35 -1" directional="true" diffuse="0.55 0.55 0.55" specular="0.05 0.05 0.05" castshadow="true"/>
+    <light name="fill" pos="-0.4 0.4 0.9" dir="0.35 -0.35 -0.8" directional="true" diffuse="0.25 0.25 0.25" specular="0 0 0" castshadow="false"/>
+
+    <geom name="desk" type="plane" size="0.9 0.9 0.01" material="desk" contype="1" conaffinity="6" friction="0.8 0.005 0.0001"/>
+
+    <camera name="side_cam" pos="0.13 -0.52 0.23" xyaxes="1 0 0 0 0.16 0.46" fovy="45"/>
+    <camera name="top_cam" pos="0.14 0.0 0.56" xyaxes="1 0 0 0 1 0" fovy="45"/>
+    <camera name="front_cam" pos="0.48 -0.36 0.28" xyaxes="0.600 0.800 0 -0.320 0.240 0.916" fovy="45"/>
+    <camera name="low_wide_cam" pos="0.46 0.14 0.08" xyaxes="-0.4961 0.8682 0.0000 -0.1806 -0.1032 0.9781" fovy="72"/>
+    <camera name="diag45_cam" pos="-0.02 -0.28 0.34" xyaxes="0.7660 -0.6429 0.0000 0.4234 0.5045 0.7524" fovy="38"/>
+
+    <body name="base" pos="0 0 0">
+      <geom name="base_plate" class="arm_col" type="box" size="0.052 0.052 0.012" pos="-0.008 0 0.012" material="so_pink"/>
+      <geom name="base_clamp_top" class="arm_vis" type="box" size="0.022 0.018 0.008" pos="-0.048 -0.025 0.026" material="so_yellow"/>
+      <geom name="base_clamp_side" class="arm_vis" type="box" size="0.008 0.018 0.025" pos="-0.064 -0.025 0.005" material="so_yellow"/>
+      <geom name="base_pedestal" class="arm_col" type="cylinder" fromto="0 0 0.024 0 0 0.032" size="0.034" material="so_pink"/>
+    </body>
+
+    <body name="shoulder" pos="0 0 0.032" gravcomp="1">
+      <joint name="shoulder_pan" type="hinge" axis="0 0 1" range="-111 111"/>
+      <geom name="shoulder_bracket" class="arm_col" type="box" size="0.024 0.028 0.026" pos="0 0 0.026" mass="0.10" material="so_pink"/>
+      <geom name="shoulder_servo" class="arm_vis" type="box" size="0.026 0.016 0.018" pos="0 0 0.028" material="so_servo"/>
+      <geom name="shoulder_cap" class="arm_vis" type="box" size="0.018 0.014 0.018" pos="-0.014 0 0.028" material="so_blue"/>
+      <geom name="shoulder_joint_hub" class="arm_vis" type="cylinder" fromto="0 -0.030 0.053 0 0.030 0.053" size="0.016" material="so_beige"/>
+
+      <body name="upper_arm" pos="0 0 0.053" gravcomp="1">
+        <joint name="shoulder_lift" type="hinge" axis="0 1 0" range="-96 96"/>
+        <geom name="marker_shoulder_vis" class="arm_vis" type="sphere" pos="0 -0.031 0.006" size="0.006" mass="0" material="marker_shoulder_mat"/>
+        <site name="marker_shoulder" pos="0 -0.031 0.006" size="0.003" rgba="0.08 0.95 0.14 0" group="3"/>
+        <geom name="upper_arm_core" class="arm_col" type="capsule" fromto="0 0 0 0 0 0.115" size="0.013" mass="0.09" material="so_blue"/>
+        <geom name="upper_arm_bar_l" class="arm_vis" type="box" size="0.015 0.005 0.058" pos="0.006 0.015 0.058" material="so_blue"/>
+        <geom name="upper_arm_bar_r" class="arm_vis" type="box" size="0.015 0.005 0.058" pos="0.006 -0.015 0.058" material="so_blue"/>
+        <geom name="elbow_hub" class="arm_vis" type="cylinder" fromto="0 -0.024 0.115 0 0.024 0.115" size="0.016" material="so_beige"/>
+
+        <body name="forearm" pos="0 0 0.115" euler="0 90 0" gravcomp="1">
+          <joint name="elbow_flex" type="hinge" axis="0 1 0" range="-93 96"/>
+          <geom name="marker_elbow_vis" class="arm_vis" type="sphere" pos="0 -0.025 0.006" size="0.006" mass="0" material="marker_elbow_mat"/>
+          <site name="marker_elbow" pos="0 -0.025 0.006" size="0.003" rgba="0.04 0.90 0.96 0" group="3"/>
+          <geom name="forearm_link" class="arm_col" type="capsule" fromto="0 0 0 0 0 0.135" size="0.012" mass="0.08" material="so_pink"/>
+          <geom name="forearm_shell" class="arm_vis" type="box" size="0.016 0.016 0.056" pos="0 0 0.068" material="so_pink"/>
+          <geom name="forearm_servo" class="arm_vis" type="box" size="0.017 0.014 0.020" pos="0 0 0.112" material="so_servo"/>
+          <geom name="wrist_hub" class="arm_vis" type="cylinder" fromto="0 -0.020 0.135 0 0.020 0.135" size="0.014" material="so_pink"/>
+
+          <body name="wrist" pos="0 0 0.135" gravcomp="1">
+            <joint name="wrist_flex" type="hinge" axis="0 1 0" range="-97 97"/>
+            <geom name="marker_wrist_vis" class="arm_vis" type="sphere" pos="0 -0.021 0.006" size="0.0055" mass="0" material="marker_wrist_mat"/>
+            <site name="marker_wrist" pos="0 -0.021 0.006" size="0.003" rgba="0.96 0.08 0.86 0" group="3"/>
+            <geom name="wrist_link" class="arm_col" type="box" size="0.014 0.016 0.015" pos="0 0 0.015" mass="0.05" material="so_pink"/>
+            <geom name="wrist_servo" class="arm_vis" type="box" size="0.015 0.013 0.013" pos="0 0 0.015" material="so_servo"/>
+
+            <body name="gripper" pos="0 0 0.030" gravcomp="1">
+              <joint name="wrist_roll" type="hinge" axis="0 0 1" range="-177 177"/>
+              <geom name="marker_roll_vis" class="arm_vis" type="sphere" pos="0 -0.018 0.006" size="0.0055" mass="0" material="marker_roll_mat"/>
+              <site name="marker_roll" pos="0 -0.018 0.006" size="0.003" rgba="0.98 0.45 0.04 0" group="3"/>
+              <geom name="marker_fixed_jaw_vis" class="arm_vis" type="sphere" pos="0.011 -0.009 0.048" size="0.004" mass="0" material="marker_fixed_jaw_mat"/>
+              <site name="marker_fixed_jaw" pos="0.011 -0.009 0.048" size="0.003" rgba="0.56 0.10 0.96 0" group="3"/>
+              <geom name="gripper_base" class="arm_col" type="cylinder" fromto="0 0 -0.004 0 0 0.012" size="0.016" mass="0.02" material="so_pink"/>
+              <geom name="finger_fixed_pad" class="jaw_pad" size="0.0025 0.009 0.0185" pos="0.0045 0 0.0365" mass="0.02"/>
+              <geom name="finger_fixed_outer" class="arm_vis" type="box" size="0.0035 0.009 0.019" pos="0.0085 0 0.036" euler="0 7 0" material="so_pink"/>
+              <geom name="finger_fixed_tip" class="arm_vis" type="box" size="0.0025 0.008 0.005" pos="0.0055 0 0.054" material="so_pink"/>
+              <site name="gripper_tip" pos="0.001 0 0.057" size="0.003" rgba="1 0 0 0" group="3"/>
+              <site name="pinch_center" pos="-0.001 0 0.051" size="0.003" rgba="0 1 0 0" group="3"/>
+
+              <body name="jaw" pos="-0.014 0 0.010" gravcomp="1">
+                <joint name="gripper" type="hinge" axis="0 -1 0" range="-8 80"/>
+                <geom name="marker_moving_jaw_vis" class="arm_vis" type="sphere" pos="0.0065 -0.009 0.038" size="0.004" mass="0" material="marker_moving_jaw_mat"/>
+                <site name="marker_moving_jaw" pos="0.0065 -0.009 0.038" size="0.003" rgba="0.98 0.92 0.06 0" group="3"/>
+                <geom name="jaw_hinge_vis" class="arm_vis" type="cylinder" fromto="0 -0.012 0 0 0.012 0" size="0.009" material="so_servo"/>
+                <geom name="jaw_finger" class="jaw_pad" size="0.0025 0.009 0.0205" pos="0.0065 0 0.0285" euler="0 5 0" mass="0.02"/>
+                <geom name="jaw_outer" class="arm_vis" type="box" size="0.0035 0.009 0.019" pos="0.0055 0 0.026" euler="0 -7 0" material="so_yellow"/>
+                <geom name="jaw_tip_vis" class="arm_vis" type="box" size="0.0025 0.008 0.005" pos="0.0085 0 0.044" material="so_yellow"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <body name="pen" pos="0.23 0 0.0056">
+      <joint name="pen_free" type="free" damping="0.00004"/>
+      <geom name="pen_barrel" class="pen_col" type="cylinder" fromto="0 -0.070 0 0 0.070 0" size="0.0055" mass="0.012" material="pen_barrel_mat"/>
+      <geom name="pen_grip_vis" class="arm_vis" type="cylinder" fromto="0 0.015 0 0 0.055 0" size="0.0057" material="pen_grip_mat"/>
+      <geom name="pen_tip_vis" class="arm_vis" type="capsule" fromto="0 0.055 0 0 0.070 0" size="0.0035" material="pen_silver_mat"/>
+      <geom name="pen_click_red" class="arm_vis" type="box" size="0.0015 0.008 0.0015" pos="0.003 -0.062 0.003" material="pen_red_mat"/>
+      <geom name="pen_click_blue" class="arm_vis" type="box" size="0.0015 0.008 0.0015" pos="-0.003 -0.062 0.003" material="pen_blue_mat"/>
+      <site name="pen_center" pos="0 0 0" size="0.003" rgba="0 0 0 0" group="3"/>
+      <site name="pen_tip" pos="0 0.070 0" size="0.003" rgba="0 0 0 0" group="3"/>
+      <site name="pen_tail" pos="0 -0.070 0" size="0.003" rgba="0 0 0 0" group="3"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="shoulder_pan" joint="shoulder_pan" kp="25" kv="1.8" forcerange="-2.8 2.8"/>
+    <position name="shoulder_lift" joint="shoulder_lift" kp="35" kv="1.6" forcerange="-3.2 3.2"/>
+    <position name="elbow_flex" joint="elbow_flex" kp="35" kv="1.4" forcerange="-3.2 3.2"/>
+    <position name="wrist_flex" joint="wrist_flex" kp="25" kv="0.9" forcerange="-2.5 2.5"/>
+    <position name="wrist_roll" joint="wrist_roll" kp="15" kv="0.5" forcerange="-1.8 1.8"/>
+    <position name="gripper" joint="gripper" kp="25" kv="0.6" forcerange="-3.5 3.5"/>
+  </actuator>
+</mujoco>
