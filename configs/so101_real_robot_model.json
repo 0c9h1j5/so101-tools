@@ -1,0 +1,48 @@
+{
+  "shoulder_x_m": 0.0304,
+  "pinch_local_m": [
+    -0.001,
+    0.0,
+    0.105
+  ],
+  "tip_local_m": [
+    0.013,
+    0.0,
+    0.135
+  ],
+  "fixed_jaw_tip_local_m": [
+    0.013,
+    0.0,
+    0.135
+  ],
+  "fixed_pad_inner_local_m": [
+    0.0123,
+    0.0,
+    0.105
+  ],
+  "jaw_pivot_local_m": [
+    -0.016,
+    0.0,
+    0.058
+  ],
+  "moving_jaw_tip_local_m": [
+    0.036,
+    0.0,
+    0.069
+  ],
+  "moving_pad_inner_local_m": [
+    0.029,
+    0.0,
+    0.044
+  ],
+  "yellow_tip_local_m": [
+    -0.002,
+    0.0,
+    0.13
+  ],
+  "yellow_jaw_center_local_m": [
+    0.008,
+    0.0,
+    0.036
+  ]
+}
